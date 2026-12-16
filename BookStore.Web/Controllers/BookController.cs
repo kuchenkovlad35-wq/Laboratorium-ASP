@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 
 public class BookController : Controller
 {
+    public IActionResult Index() => View(BookStoreMemory.Books);
+
     // GET /Book/Hello  → zwykły tekst
     public IActionResult Hello() => Content("Witaj w BookStore!", "text/plain; charset=utf-8");
 
