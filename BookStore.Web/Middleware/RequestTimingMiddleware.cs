@@ -16,7 +16,7 @@ public class RequestTimingMiddleware
     public async Task InvokeAsync(HttpContext ctx, RequestStats stats)
     {
         var sw = Stopwatch.StartNew();
-        var n = stats.Hit();
+        var n = stats.Hit(ctx.Request.Path.Value ?? "/");
 
         // nagłówki z licznikiem i czasem dodajemy tuż przed odesłaniem odpowiedzi
         ctx.Response.OnStarting(() =>
