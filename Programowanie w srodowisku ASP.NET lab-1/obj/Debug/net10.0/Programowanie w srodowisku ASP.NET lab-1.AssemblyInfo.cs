@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Programowanie w srodowisku ASP.NET lab-1")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+24eaaa79c698fd1feaeee72e86768fadf2fd48aa")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4b1764f6b54bfb739965bae0d41ea0f4d682689c")]
 [assembly: System.Reflection.AssemblyProductAttribute("Programowanie w srodowisku ASP.NET lab-1")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Programowanie w srodowisku ASP.NET lab-1")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

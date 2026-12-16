@@ -6,6 +6,28 @@ public class BookController : Controller
 {
     public IActionResult Index() => View(BookStoreMemory.Books);
 
+    public IActionResult ByYear(int year)
+    {
+        var books = BookStoreMemory.Books
+            .Where(b => b.PublicationDate?.Year == year)
+            .ToList();
+
+        return View("Index", books);
+    }
+
+    public IActionResult ByIsbn(string isbn)
+    {
+        var book = BookStoreMemory.Books
+            .FirstOrDefault(b => b.Isbn.Replace("-", "") == isbn);
+
+        if (book is null)
+        {
+            return NotFound();
+        }
+
+        return RedirectToAction(nameof(Details), new { id = book.Id });
+    }
+
     [HttpGet]
     public IActionResult Create() => View(new BookFormViewModel());
 
