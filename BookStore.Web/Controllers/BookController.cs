@@ -63,8 +63,14 @@ public class BookController : Controller
     [HttpGet("Book/Details/{id:int}")]
     public IActionResult Details(int id)
     {
-        ViewBag.Id = id;
-        return View();
+        var book = BookStoreMemory.Books.FirstOrDefault(b => b.Id == id);
+        if (book is null)
+        {
+            return NotFound();
+        }
+
+        ViewBag.Id = book.Id;
+        return View(book);
     }
     // (1) query string:  /Book/Echo?name=Ala&count=3
     public IActionResult Echo([FromQuery] string name = "nieznajomy", [FromQuery] int count = 1) =>

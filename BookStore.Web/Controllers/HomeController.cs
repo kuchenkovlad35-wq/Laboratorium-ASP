@@ -69,6 +69,21 @@ public class HomeController : Controller
 
     public IActionResult Boom() => throw new InvalidOperationException("Celowy wyjątek");
 
+    public IActionResult HttpStatus(int code)
+    {
+        Response.StatusCode = code;
+        ViewBag.Code = code;
+        ViewBag.Message = code switch
+        {
+            403 => "Brak dostępu do zasobu (403 Forbidden).",
+            404 => "Nie znaleziono żądanej strony lub zasobu (404 Not Found).",
+            418 => "Jestem czajnikiem (418 I'm a teapot).",
+            500 => "Wewnętrzny błąd serwera (500 Internal Server Error).",
+            _ => $"Wystąpił błąd HTTP (kod {code})."
+        };
+        return View();
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
