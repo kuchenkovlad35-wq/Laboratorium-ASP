@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>Panel administratora</h2>
+<p>Witaj w obszarze <strong>Admin</strong>.</p>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Książki</h5>
+                <p class="card-text fs-4">@ViewBag.BookCount</p>
+                <a asp-area="" asp-controller="Book" asp-action="Index" class="btn btn-outline-primary btn-sm">Lista książek</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Autorzy</h5>
+                <p class="card-text fs-4">@ViewBag.AuthorCount</p>
+                <a asp-area="Admin" asp-controller="Authors" asp-action="Index" class="btn btn-primary btn-sm">Zarządzaj autorami</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-secondary">Powrót na stronę główną</a>
