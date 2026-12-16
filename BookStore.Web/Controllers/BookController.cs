@@ -4,6 +4,7 @@ using BookStore.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 
 [ServiceFilter(typeof(LogActionFilter))]
+[MeasureTime]
 public class BookController : Controller
 {
     public IActionResult Index() => View(BookStoreMemory.Books);
