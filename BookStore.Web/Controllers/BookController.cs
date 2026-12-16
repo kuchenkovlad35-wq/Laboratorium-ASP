@@ -58,6 +58,7 @@ public class BookController : Controller
     public IActionResult Status(int code = 200) => StatusCode(code);
 
     // GET /Book/Details/3 → widok
+    [HttpGet("Book/Details/{id:int}")]
     public IActionResult Details(int id)
     {
         ViewBag.Id = id;

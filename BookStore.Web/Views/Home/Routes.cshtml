@@ -1,0 +1,27 @@
+@model List<RouteInfo>
+@{
+    ViewData["Title"] = "Trasy aplikacji";
+}
+
+<h2>Tabela tras aplikacji</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Adres</th>
+            <th>Kontroler.Akcja</th>
+            <th>Obszar (Area)</th>
+            <th>Metoda HTTP</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td><code>@r.Pattern</code></td>
+            <td><code>@r.Controller.@r.Action</code></td>
+            <td>@(r.Area ?? "—")</td>
+            <td>@r.Methods</td>
+        </tr>
+    }
+    </tbody>
+</table>

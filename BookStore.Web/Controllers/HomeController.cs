@@ -1,5 +1,8 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ActionConstraints;
+using Microsoft.AspNetCore.Mvc.Controllers;
+using Microsoft.AspNetCore.Mvc.Infrastructure;
 using BookStore.Web.Models;
 
 namespace BookStore.Web.Controllers;
@@ -27,6 +30,41 @@ public class HomeController : Controller
     {
         ViewBag.Path = path;
         return View();
+    }
+
+    public IActionResult Routes([FromServices] IActionDescriptorCollectionProvider provider)
+    {
+        var routes = provider.ActionDescriptors.Items
+            .OfType<ControllerActionDescriptor>()
+            .Select(r =>
+            {
+                var methods = r.ActionConstraints?
+                    .OfType<HttpMethodActionConstraint>()
+                    .SelectMany(c => c.HttpMethods)
+                    .ToList();
+
+                var area = r.RouteValues.TryGetValue("area", out var areaValue) ? areaValue : null;
+                var pattern = r.AttributeRouteInfo?.Template is { } template
+                    ? "/" + template.TrimStart('/')
+                    : (area is not null
+                        ? $"/{area}/{r.ControllerName}/{r.ActionName}"
+                        : $"/{r.ControllerName}/{r.ActionName}") + " (konwencjonalna)";
+
+                return new RouteInfo
+                {
+                    Pattern = pattern,
+                    Controller = r.ControllerName,
+                    Action = r.ActionName,
+                    Area = area,
+                    Methods = methods is { Count: > 0 } ? string.Join(", ", methods) : "ANY"
+                };
+            })
+            .OrderBy(r => r.Area)
+            .ThenBy(r => r.Controller)
+            .ThenBy(r => r.Action)
+            .ToList();
+
+        return View(routes);
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
