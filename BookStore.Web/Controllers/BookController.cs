@@ -1,7 +1,9 @@
 using System.Text;
+using BookStore.Web.Filters;
 using BookStore.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 
+[ServiceFilter(typeof(LogActionFilter))]
 public class BookController : Controller
 {
     public IActionResult Index() => View(BookStoreMemory.Books);

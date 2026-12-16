@@ -67,6 +67,8 @@ public class HomeController : Controller
         return View(routes);
     }
 
+    public IActionResult Boom() => throw new InvalidOperationException("Celowy wyjątek");
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
