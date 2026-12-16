@@ -3,8 +3,9 @@ using BookStore.Web.Filters;
 using BookStore.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 
-[ServiceFilter(typeof(LogActionFilter))]
-[MeasureTime]
+[ServiceFilter(typeof(LogActionFilter), Order = 1)]
+[ServiceFilter(typeof(SecondActionFilter), Order = 2)]
+[MeasureTime(Order = 3)]
 public class BookController : Controller
 {
     public IActionResult Index() => View(BookStoreMemory.Books);

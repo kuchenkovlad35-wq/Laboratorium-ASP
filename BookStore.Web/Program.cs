@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews(o => o.Filters.Add<GlobalExceptionFilter>());
 builder.Services.AddSingleton<RequestStats>();
 builder.Services.AddScoped<LogActionFilter>();
+builder.Services.AddScoped<SecondActionFilter>();
 
 var app = builder.Build();
 
