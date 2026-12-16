@@ -17,6 +17,16 @@ public class BookController : Controller
         return View("Index", books);
     }
 
+    [HttpGet("archive/{year:int}/{month:int:range(1,12)}")]
+    public IActionResult Archive(int year, int month)
+    {
+        var books = BookStoreMemory.Books
+            .Where(b => b.PublicationDate?.Year == year)
+            .ToList();
+
+        return View("Index", books);
+    }
+
     public IActionResult ByIsbn(string isbn)
     {
         var book = BookStoreMemory.Books
