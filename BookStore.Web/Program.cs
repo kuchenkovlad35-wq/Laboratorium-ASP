@@ -1,6 +1,7 @@
 using BookStore.Web.Data;
 using BookStore.Web.Filters;
 using BookStore.Web.Middleware;
+using BookStore.Web.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +13,7 @@ builder.Services.AddScoped<LogActionFilter>();
 builder.Services.AddScoped<SecondActionFilter>();
 builder.Services.AddDbContext<AppDbContext>(o =>
     o.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+builder.Services.AddScoped<IBookService, BookService>(); // jedna instancja na żądanie
 
 var app = builder.Build();
 

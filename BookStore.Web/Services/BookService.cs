@@ -1,0 +1,67 @@
+using BookStore.Web.Data;
+using BookStore.Web.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace BookStore.Web.Services;
+
+public class BookService : IBookService
+{
+    private readonly AppDbContext _db;
+
+    public BookService(AppDbContext db) => _db = db;
+
+    public async Task<PagedResult<Book>> GetPageAsync(int page, int pageSize, string? search = null)
+    {
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 1, 100);
+
+        IQueryable<Book> q = _db.Books.AsNoTracking();          // odczyt bez śledzenia zmian
+        if (!string.IsNullOrWhiteSpace(search))
+            q = q.Where(b => b.Title.Contains(search));
+
+        var total = await q.CountAsync();
+        var items = await q.OrderBy(b => b.Title)
+                           .Skip((page - 1) * pageSize).Take(pageSize)  // stronicowanie
+                           .ToListAsync();
+
+        return new PagedResult<Book>(items, page, pageSize, total);
+    }
+
+    public async Task<Book?> GetByIdAsync(int id)
+        => await _db.Books.FindAsync(id);
+
+    public async Task<Book> AddAsync(Book book)
+    {
+        _db.Books.Add(book);
+        await _db.SaveChangesAsync();
+        return book;
+    }
+
+    public async Task<bool> UpdateAsync(Book book)
+    {
+        var existing = await _db.Books.FindAsync(book.Id);
+        if (existing is null)
+            return false;
+
+        existing.Title = book.Title;
+        existing.Isbn = book.Isbn;
+        existing.PublicationDate = book.PublicationDate;
+        existing.NumPages = book.NumPages;
+        existing.Price = book.Price;
+        existing.Author = book.Author;
+
+        await _db.SaveChangesAsync();
+        return true;
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var book = await _db.Books.FindAsync(id);
+        if (book is null)
+            return false;
+
+        _db.Books.Remove(book);
+        await _db.SaveChangesAsync();
+        return true;
+    }
+}

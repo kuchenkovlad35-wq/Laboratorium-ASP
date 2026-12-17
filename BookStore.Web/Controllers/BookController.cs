@@ -1,6 +1,7 @@
 using System.Text;
 using BookStore.Web.Filters;
 using BookStore.Web.Models;
+using BookStore.Web.Services;
 using Microsoft.AspNetCore.Mvc;
 
 [ServiceFilter(typeof(LogActionFilter), Order = 1)]
@@ -8,7 +9,15 @@ using Microsoft.AspNetCore.Mvc;
 [MeasureTime(Order = 3)]
 public class BookController : Controller
 {
-    public IActionResult Index() => View(BookStoreMemory.Books);
+    private readonly IBookService _books;
+
+    public BookController(IBookService books) => _books = books;  // wstrzykiwanie przez konstruktor
+
+    public async Task<IActionResult> Index()
+    {
+        var page = await _books.GetPageAsync(1, 50);
+        return View(page.Items.ToList());
+    }
 
     public IActionResult ByYear(int year)
     {
@@ -46,13 +55,12 @@ public class BookController : Controller
     public IActionResult Create() => View(new BookFormViewModel());
 
     [HttpPost]
-    public IActionResult Create(BookFormViewModel vm)
+    public async Task<IActionResult> Create(BookFormViewModel vm)
     {
         if (!ModelState.IsValid) return View(vm);
 
-        BookStoreMemory.Books.Add(new Book
+        await _books.AddAsync(new Book
         {
-            Id = BookStoreMemory.Books.Max(b => b.Id) + 1,
             Title = vm.Title,
             Isbn = vm.Isbn,
             PublicationDate = vm.PublicationDate,
@@ -73,9 +81,9 @@ public class BookController : Controller
 
     // GET /Book/Details/3 → widok
     [HttpGet("Book/Details/{id:int}")]
-    public IActionResult Details(int id)
+    public async Task<IActionResult> Details(int id)
     {
-        var book = BookStoreMemory.Books.FirstOrDefault(b => b.Id == id);
+        var book = await _books.GetByIdAsync(id);
         if (book is null)
         {
             return NotFound();
