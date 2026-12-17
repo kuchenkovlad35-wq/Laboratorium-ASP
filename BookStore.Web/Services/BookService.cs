@@ -10,7 +10,7 @@ public class BookService : IBookService
 
     public BookService(AppDbContext db) => _db = db;
 
-    public async Task<PagedResult<Book>> GetPageAsync(int page, int pageSize, string? search = null)
+    public async Task<PagedResult<Book>> GetPageAsync(int page, int pageSize, string? search = null, string? sort = null, string? dir = null)
     {
         page = Math.Max(1, page);
         pageSize = Math.Clamp(pageSize, 1, 100);
@@ -20,9 +20,18 @@ public class BookService : IBookService
             q = q.Where(b => b.Title.Contains(search));
 
         var total = await q.CountAsync();
-        var items = await q.OrderBy(b => b.Title)
-                           .Skip((page - 1) * pageSize).Take(pageSize)  // stronicowanie
-                           .ToListAsync();
+        var desc = string.Equals(dir, "desc", StringComparison.OrdinalIgnoreCase);
+
+        IOrderedQueryable<Book> ordered = sort?.ToLowerInvariant() switch
+        {
+            "price" => desc ? q.OrderByDescending(b => (double)b.Price) : q.OrderBy(b => (double)b.Price),
+            "date"  => desc ? q.OrderByDescending(b => b.PublicationDate) : q.OrderBy(b => b.PublicationDate),
+            _       => desc ? q.OrderByDescending(b => b.Title) : q.OrderBy(b => b.Title)
+        };
+
+        var items = await ordered
+            .Skip((page - 1) * pageSize).Take(pageSize)         // stronicowanie
+            .ToListAsync();
 
         return new PagedResult<Book>(items, page, pageSize, total);
     }

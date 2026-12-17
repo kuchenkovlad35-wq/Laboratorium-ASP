@@ -195,3 +195,12 @@ C:\Users\kuche\RiderProjects\Laboratorium-ASP\BookStore.Web\bin\Debug\net10.0\ru
 C:\Users\kuche\RiderProjects\Laboratorium-ASP\BookStore.Web\bin\Debug\net10.0\runtimes\win-x86\native\e_sqlite3.dll
 C:\Users\kuche\RiderProjects\Laboratorium-ASP\BookStore.Web\obj\Debug\net10.0\BookStore.Web.csproj.AssemblyReference.cache
 C:\Users\kuche\RiderProjects\Laboratorium-ASP\BookStore.Web\obj\Debug\net10.0\BookStor.5D7E8913.Up2Date
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z1\appsettings.Development.json
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z1\appsettings.json
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z1\BookStore.Web.staticwebassets.runtime.json
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z1\BookStore.Web.staticwebassets.endpoints.json
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z1\BookStore.Web.exe
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z1\BookStore.Web.deps.json
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z1\BookStore.Web.runtimeconfig.json
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z1\BookStore.Web.dll
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z1\BookStore.Web.pdb

@@ -1,4 +1,10 @@
 @model PagedResult<Book>
+@{
+    string currentSort = ViewBag.Sort as string ?? "title";
+    string currentDir = ViewBag.Dir as string ?? "asc";
+    string NextDir(string col) => currentSort == col && currentDir == "asc" ? "desc" : "asc";
+    string SortArrow(string col) => currentSort == col ? (currentDir == "asc" ? " ▲" : " ▼") : "";
+}
 
 <h2>Książki</h2>
 
@@ -7,11 +13,17 @@
 
     <form asp-action="Index" method="get" class="d-flex gap-2">
         <input type="hidden" name="pageSize" value="@Model.PageSize" />
+        <input type="hidden" name="sort" value="@currentSort" />
+        <input type="hidden" name="dir" value="@currentDir" />
         <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Szukaj po tytule..." />
         <button type="submit" class="btn btn-outline-secondary">Szukaj</button>
         @if (!string.IsNullOrWhiteSpace(ViewBag.Search as string))
         {
-            <a asp-action="Index" asp-route-pageSize="@Model.PageSize" class="btn btn-outline-danger">Wyczyść</a>
+            <a asp-action="Index"
+               asp-route-pageSize="@Model.PageSize"
+               asp-route-sort="@currentSort"
+               asp-route-dir="@currentDir"
+               class="btn btn-outline-danger">Wyczyść</a>
         }
     </form>
 </div>
@@ -19,10 +31,31 @@
 <table class="table table-striped align-middle">
     <thead>
         <tr>
-            <th>Tytuł</th>
+            <th>
+                <a asp-action="Index"
+                   asp-route-page="1"
+                   asp-route-pageSize="@Model.PageSize"
+                   asp-route-search="@ViewBag.Search"
+                   asp-route-sort="title"
+                   asp-route-dir="@NextDir("title")">Tytuł@(SortArrow("title"))</a>
+            </th>
             <th>Autor</th>
-            <th>Rok</th>
-            <th>Cena</th>
+            <th>
+                <a asp-action="Index"
+                   asp-route-page="1"
+                   asp-route-pageSize="@Model.PageSize"
+                   asp-route-search="@ViewBag.Search"
+                   asp-route-sort="date"
+                   asp-route-dir="@NextDir("date")">Rok@(SortArrow("date"))</a>
+            </th>
+            <th>
+                <a asp-action="Index"
+                   asp-route-page="1"
+                   asp-route-pageSize="@Model.PageSize"
+                   asp-route-search="@ViewBag.Search"
+                   asp-route-sort="price"
+                   asp-route-dir="@NextDir("price")">Cena@(SortArrow("price"))</a>
+            </th>
             <th>Akcje</th>
         </tr>
     </thead>
@@ -54,7 +87,9 @@
                        asp-action="Index"
                        asp-route-page="@p"
                        asp-route-pageSize="@Model.PageSize"
-                       asp-route-search="@ViewBag.Search">@p</a>
+                       asp-route-search="@ViewBag.Search"
+                       asp-route-sort="@currentSort"
+                       asp-route-dir="@currentDir">@p</a>
                 </li>
             }
         </ul>

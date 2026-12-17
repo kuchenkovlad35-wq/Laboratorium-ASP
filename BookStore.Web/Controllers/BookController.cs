@@ -14,10 +14,20 @@ public class BookController : Controller
     public BookController(IBookService books) => _books = books;  // wstrzykiwanie przez konstruktor
 
     [HttpGet]
-    public async Task<IActionResult> Index(int page = 1, int pageSize = 5, string? search = null)
+    public async Task<IActionResult> Index(
+        int page = 1,
+        int pageSize = 5,
+        string? search = null,
+        string? sort = "title",
+        string? dir = "asc")
     {
-        var result = await _books.GetPageAsync(page, pageSize, search);
+        var normalizedSort = sort?.ToLowerInvariant() is "price" or "date" ? sort.ToLowerInvariant() : "title";
+        var normalizedDir = string.Equals(dir, "desc", StringComparison.OrdinalIgnoreCase) ? "desc" : "asc";
+
+        var result = await _books.GetPageAsync(page, pageSize, search, normalizedSort, normalizedDir);
         ViewBag.Search = search;
+        ViewBag.Sort = normalizedSort;
+        ViewBag.Dir = normalizedDir;
         return View(result);
     }
 
