@@ -64,4 +64,13 @@ public class BookService : IBookService
         await _db.SaveChangesAsync();
         return true;
     }
+
+    public async Task<bool> IsbnExistsAsync(string isbn, int? excludeId = null)
+    {
+        IQueryable<Book> q = _db.Books.AsNoTracking().Where(b => b.Isbn == isbn);
+        if (excludeId.HasValue)
+            q = q.Where(b => b.Id != excludeId.Value);
+
+        return await q.AnyAsync();
+    }
 }

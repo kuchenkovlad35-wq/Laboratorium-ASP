@@ -9,4 +9,5 @@ public interface IBookService
     Task<Book> AddAsync(Book book);
     Task<bool> UpdateAsync(Book book);
     Task<bool> DeleteAsync(int id);
+    Task<bool> IsbnExistsAsync(string isbn, int? excludeId = null);
 }

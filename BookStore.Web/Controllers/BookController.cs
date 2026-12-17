@@ -13,34 +13,39 @@ public class BookController : Controller
 
     public BookController(IBookService books) => _books = books;  // wstrzykiwanie przez konstruktor
 
-    public async Task<IActionResult> Index()
+    [HttpGet]
+    public async Task<IActionResult> Index(int page = 1, int pageSize = 5, string? search = null)
     {
-        var page = await _books.GetPageAsync(1, 50);
-        return View(page.Items.ToList());
+        var result = await _books.GetPageAsync(page, pageSize, search);
+        ViewBag.Search = search;
+        return View(result);
     }
 
-    public IActionResult ByYear(int year)
+    public async Task<IActionResult> ByYear(int year)
     {
-        var books = BookStoreMemory.Books
+        var all = await _books.GetPageAsync(1, 100);
+        var books = all.Items
             .Where(b => b.PublicationDate?.Year == year)
             .ToList();
 
-        return View("Index", books);
+        return View("Index", new PagedResult<Book>(books, 1, Math.Max(1, books.Count), books.Count));
     }
 
     [HttpGet("archive/{year:int}/{month:int:range(1,12)}")]
-    public IActionResult Archive(int year, int month)
+    public async Task<IActionResult> Archive(int year, int month)
     {
-        var books = BookStoreMemory.Books
+        var all = await _books.GetPageAsync(1, 100);
+        var books = all.Items
             .Where(b => b.PublicationDate?.Year == year)
             .ToList();
 
-        return View("Index", books);
+        return View("Index", new PagedResult<Book>(books, 1, Math.Max(1, books.Count), books.Count));
     }
 
-    public IActionResult ByIsbn(string isbn)
+    public async Task<IActionResult> ByIsbn(string isbn)
     {
-        var book = BookStoreMemory.Books
+        var all = await _books.GetPageAsync(1, 100);
+        var book = all.Items
             .FirstOrDefault(b => b.Isbn.Replace("-", "") == isbn);
 
         if (book is null)
@@ -55,23 +60,108 @@ public class BookController : Controller
     public IActionResult Create() => View(new BookFormViewModel());
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(BookFormViewModel vm)
     {
+        if (ModelState.IsValid && await _books.IsbnExistsAsync(vm.Isbn))
+        {
+            ModelState.AddModelError(nameof(vm.Isbn), "Książka o podanym numerze ISBN już istnieje.");
+        }
+
         if (!ModelState.IsValid) return View(vm);
 
-        await _books.AddAsync(new Book
-        {
-            Title = vm.Title,
-            Isbn = vm.Isbn,
-            PublicationDate = vm.PublicationDate,
-            NumPages = vm.NumPages,
-            Price = vm.Price,
-            Author = vm.Author
-        });
+        await _books.AddAsync(MapToEntity(vm));
 
         TempData["Success"] = $"Dodano książkę „{vm.Title}”.";
         return RedirectToAction(nameof(Index));
     }
+
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id)
+    {
+        var book = await _books.GetByIdAsync(id);
+        if (book is null)
+        {
+            return NotFound();
+        }
+
+        return View(MapToViewModel(book));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, BookFormViewModel vm)
+    {
+        if (id != vm.Id)
+        {
+            return BadRequest();
+        }
+
+        if (ModelState.IsValid && await _books.IsbnExistsAsync(vm.Isbn, excludeId: id))
+        {
+            ModelState.AddModelError(nameof(vm.Isbn), "Książka o podanym numerze ISBN już istnieje.");
+        }
+
+        if (!ModelState.IsValid) return View(vm);
+
+        var book = MapToEntity(vm);
+        book.Id = id;
+
+        if (!await _books.UpdateAsync(book))
+        {
+            return NotFound();
+        }
+
+        TempData["Success"] = $"Zaktualizowano książkę „{vm.Title}”.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var book = await _books.GetByIdAsync(id);
+        if (book is null)
+        {
+            return NotFound();
+        }
+
+        return View(book);
+    }
+
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        if (!await _books.DeleteAsync(id))
+        {
+            return NotFound();
+        }
+
+        TempData["Success"] = "Usunięto książkę.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    private static Book MapToEntity(BookFormViewModel vm) => new()
+    {
+        Id = vm.Id,
+        Title = vm.Title,
+        Isbn = vm.Isbn,
+        PublicationDate = vm.PublicationDate,
+        NumPages = vm.NumPages,
+        Price = vm.Price,
+        Author = vm.Author
+    };
+
+    private static BookFormViewModel MapToViewModel(Book book) => new()
+    {
+        Id = book.Id,
+        Title = book.Title,
+        Isbn = book.Isbn,
+        PublicationDate = book.PublicationDate,
+        NumPages = book.NumPages,
+        Price = book.Price,
+        Author = book.Author
+    };
 
     // GET /Book/Hello  → zwykły tekst
     public IActionResult Hello() => Content("Witaj w BookStore!", "text/plain; charset=utf-8");

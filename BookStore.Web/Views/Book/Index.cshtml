@@ -1,15 +1,70 @@
-@model List<Book>
+@model PagedResult<Book>
+
 <h2>Książki</h2>
-<a asp-action="Create" class="btn btn-primary mb-3">+ Dodaj książkę</a>
-<table class="table">
-    <thead><tr><th>Tytuł</th><th>Autor</th><th>Rok</th><th>Cena</th></tr></thead>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <a asp-action="Create" class="btn btn-primary">+ Dodaj książkę</a>
+
+    <form asp-action="Index" method="get" class="d-flex gap-2">
+        <input type="hidden" name="pageSize" value="@Model.PageSize" />
+        <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Szukaj po tytule..." />
+        <button type="submit" class="btn btn-outline-secondary">Szukaj</button>
+        @if (!string.IsNullOrWhiteSpace(ViewBag.Search as string))
+        {
+            <a asp-action="Index" asp-route-pageSize="@Model.PageSize" class="btn btn-outline-danger">Wyczyść</a>
+        }
+    </form>
+</div>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Tytuł</th>
+            <th>Autor</th>
+            <th>Rok</th>
+            <th>Cena</th>
+            <th>Akcje</th>
+        </tr>
+    </thead>
     <tbody>
-    @foreach (var b in Model)
+    @if (Model.Items.Count == 0)
     {
-        <partial name="_BookRow" model="b" />
+        <tr>
+            <td colspan="5" class="text-center text-muted">Brak książek do wyświetlenia.</td>
+        </tr>
+    }
+    else
+    {
+        @foreach (var b in Model.Items)
+        {
+            <partial name="_BookRow" model="b" />
+        }
     }
     </tbody>
 </table>
+
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Stronicowanie">
+        <ul class="pagination">
+            @for (var p = 1; p <= Model.TotalPages; p++)
+            {
+                <li class="page-item @(p == Model.Page ? "active" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@p"
+                       asp-route-pageSize="@Model.PageSize"
+                       asp-route-search="@ViewBag.Search">@p</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}
+
+@if (Model.TotalCount > 0)
+{
+    <p class="text-muted small">Strona @Model.Page z @Model.TotalPages (łącznie: @Model.TotalCount)</p>
+}
 
 @section Scripts {
     <script>
