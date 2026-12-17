@@ -17,6 +17,12 @@ builder.Services.AddScoped<IBookService, BookService>(); // jedna instancja na Å
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await db.Database.MigrateAsync();
+}
+
 // Configure the HTTP request pipeline.
 app.UseMiddleware<RequestTimingMiddleware>();
 if (!app.Environment.IsDevelopment())

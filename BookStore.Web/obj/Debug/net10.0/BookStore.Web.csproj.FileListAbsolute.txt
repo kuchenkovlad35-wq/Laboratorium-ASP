@@ -213,3 +213,12 @@ c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\sc
 c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z2\BookStore.Web.runtimeconfig.json
 c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z2\BookStore.Web.dll
 c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z2\BookStore.Web.pdb
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z3\appsettings.Development.json
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z3\appsettings.json
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z3\BookStore.Web.staticwebassets.runtime.json
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z3\BookStore.Web.staticwebassets.endpoints.json
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z3\BookStore.Web.exe
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z3\BookStore.Web.deps.json
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z3\BookStore.Web.runtimeconfig.json
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z3\BookStore.Web.dll
+c:\Users\kuche\.gemini\antigravity\brain\934669de-fe6c-4094-aa39-15e845c22111\scratch\build_z3\BookStore.Web.pdb
