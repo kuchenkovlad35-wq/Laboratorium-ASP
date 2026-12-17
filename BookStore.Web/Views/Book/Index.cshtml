@@ -15,7 +15,7 @@
         <input type="hidden" name="pageSize" value="@Model.PageSize" />
         <input type="hidden" name="sort" value="@currentSort" />
         <input type="hidden" name="dir" value="@currentDir" />
-        <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Szukaj po tytule..." />
+        <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Szukaj po tytule lub ISBN..." />
         <button type="submit" class="btn btn-outline-secondary">Szukaj</button>
         @if (!string.IsNullOrWhiteSpace(ViewBag.Search as string))
         {

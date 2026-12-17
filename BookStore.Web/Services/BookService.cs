@@ -17,7 +17,10 @@ public class BookService : IBookService
 
         IQueryable<Book> q = _db.Books.AsNoTracking();          // odczyt bez śledzenia zmian
         if (!string.IsNullOrWhiteSpace(search))
-            q = q.Where(b => b.Title.Contains(search));
+        {
+            var term = search.Trim();
+            q = q.Where(b => b.Title.Contains(term) || b.Isbn.Contains(term));
+        }
 
         var total = await q.CountAsync();
         var desc = string.Equals(dir, "desc", StringComparison.OrdinalIgnoreCase);
