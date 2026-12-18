@@ -6,10 +6,15 @@
 
 <h1>Edytuj książkę</h1>
 
+@if (TempData["Success"] is string successMessage)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+
 <h4>Książka</h4>
 <hr />
 <div class="row">
-    <div class="col-md-4">
+    <div class="col-md-5">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="BookId" />
@@ -48,6 +53,30 @@
                 <a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>
             </div>
         </form>
+    </div>
+
+    <div class="col-md-5 offset-md-1">
+        <h4>Autorzy książki</h4>
+        @if (Model.Authors.Any())
+        {
+            <ul class="list-group">
+                @foreach (var author in Model.Authors.OrderBy(a => a.AuthorName))
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>@author.AuthorName</span>
+                        <form asp-action="RemoveAuthor" method="post" class="d-inline">
+                            <input type="hidden" name="bookId" value="@Model.BookId" />
+                            <input type="hidden" name="authorId" value="@author.AuthorId" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Odepnij</button>
+                        </form>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-muted">Brak przypisanych autorów.</p>
+        }
     </div>
 </div>
 

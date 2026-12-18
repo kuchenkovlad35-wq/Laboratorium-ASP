@@ -113,7 +113,9 @@ namespace BookStore.Web.Areas.Gravity.Controllers
                 return NotFound();
             }
 
-            var book = await _context.Books.FindAsync(id);
+            var book = await _context.Books
+                .Include(b => b.Authors)
+                .FirstOrDefaultAsync(b => b.BookId == id);
             if (book == null)
             {
                 return NotFound();
@@ -154,8 +156,37 @@ namespace BookStore.Web.Areas.Gravity.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
+            book.Authors = await _context.Authors
+                .AsNoTracking()
+                .Where(a => a.Books.Any(b => b.BookId == id))
+                .ToListAsync();
             PopulateSelectLists(book.LanguageId, book.PublisherId);
             return View(book);
+        }
+
+        // POST: Books/RemoveAuthor
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RemoveAuthor(int bookId, int authorId)
+        {
+            var book = await _context.Books
+                .Include(b => b.Authors)
+                .FirstOrDefaultAsync(b => b.BookId == bookId);
+
+            if (book == null)
+            {
+                return NotFound();
+            }
+
+            var author = book.Authors.FirstOrDefault(a => a.AuthorId == authorId);
+            if (author != null)
+            {
+                book.Authors.Remove(author);
+                await _context.SaveChangesAsync();
+                TempData["Success"] = $"Odpięto autora „{author.AuthorName}”.";
+            }
+
+            return RedirectToAction(nameof(Edit), new { id = bookId });
         }
 
         // GET: Books/Delete/5
