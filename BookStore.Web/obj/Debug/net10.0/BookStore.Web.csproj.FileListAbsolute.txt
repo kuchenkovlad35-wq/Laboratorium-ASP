@@ -341,3 +341,5 @@ C:\Users\kuche\RiderProjects\Laboratorium-ASP\BookStore.Web\bin\Debug\net10.0\ru
 C:\Users\kuche\RiderProjects\Laboratorium-ASP\BookStore.Web\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Scripting.resources.dll
 C:\Users\kuche\RiderProjects\Laboratorium-ASP\BookStore.Web\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Scripting.resources.dll
 C:\Users\kuche\RiderProjects\Laboratorium-ASP\BookStore.Web\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Scripting.resources.dll
+C:\Users\kuche\RiderProjects\Laboratorium-ASP\BookStore.Web\bin\Debug\net10.0\Castle.Core.dll
+C:\Users\kuche\RiderProjects\Laboratorium-ASP\BookStore.Web\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Proxies.dll

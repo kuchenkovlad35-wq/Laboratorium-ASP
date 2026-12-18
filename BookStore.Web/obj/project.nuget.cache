@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "YpouuprWmlY=",
+  "dgSpecHash": "ze89ax4Y5dk=",
   "success": true,
   "projectFilePath": "C:\\Users\\kuche\\RiderProjects\\Laboratorium-ASP\\BookStore.Web\\BookStore.Web.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\kuche\\.nuget\\packages\\castle.core\\5.2.1\\castle.core.5.2.1.nupkg.sha512",
     "C:\\Users\\kuche\\.nuget\\packages\\humanizer\\2.14.1\\humanizer.2.14.1.nupkg.sha512",
     "C:\\Users\\kuche\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\kuche\\.nuget\\packages\\humanizer.core.af\\2.14.1\\humanizer.core.af.2.14.1.nupkg.sha512",
@@ -76,6 +77,7 @@
     "C:\\Users\\kuche\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\8.0.34\\microsoft.entityframeworkcore.abstractions.8.0.34.nupkg.sha512",
     "C:\\Users\\kuche\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\8.0.34\\microsoft.entityframeworkcore.analyzers.8.0.34.nupkg.sha512",
     "C:\\Users\\kuche\\.nuget\\packages\\microsoft.entityframeworkcore.design\\8.0.34\\microsoft.entityframeworkcore.design.8.0.34.nupkg.sha512",
+    "C:\\Users\\kuche\\.nuget\\packages\\microsoft.entityframeworkcore.proxies\\8.0.34\\microsoft.entityframeworkcore.proxies.8.0.34.nupkg.sha512",
     "C:\\Users\\kuche\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\8.0.34\\microsoft.entityframeworkcore.relational.8.0.34.nupkg.sha512",
     "C:\\Users\\kuche\\.nuget\\packages\\microsoft.entityframeworkcore.sqlite\\8.0.34\\microsoft.entityframeworkcore.sqlite.8.0.34.nupkg.sha512",
     "C:\\Users\\kuche\\.nuget\\packages\\microsoft.entityframeworkcore.sqlite.core\\8.0.34\\microsoft.entityframeworkcore.sqlite.core.8.0.34.nupkg.sha512",

@@ -53,8 +53,11 @@ namespace BookStore.Web.Areas.Gravity.Controllers
             }
 
             var book = await _context.Books
+                .AsNoTrackingWithIdentityResolution()
                 .Include(b => b.Language)
                 .Include(b => b.Publisher)
+                .Include(b => b.Authors).ThenInclude(a => a.Books)
+                .AsSplitQuery()
                 .FirstOrDefaultAsync(m => m.BookId == id);
             if (book == null)
             {
