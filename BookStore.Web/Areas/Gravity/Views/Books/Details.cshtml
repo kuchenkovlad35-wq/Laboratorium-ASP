@@ -2,6 +2,8 @@
 
 @{
     ViewData["Title"] = "Szczegóły książki";
+    var orderCount = ViewBag.OrderCount as int? ?? 0;
+    var averagePrice = ViewBag.AveragePrice as double?;
 }
 
 <h1>Szczegóły książki</h1>
@@ -27,6 +29,18 @@
 
         <dt class="col-sm-2">Wydawca</dt>
         <dd class="col-sm-10">@Model.Publisher?.PublisherName</dd>
+    </dl>
+</div>
+
+<div class="mt-4">
+    <h4>Statystyki zamówień</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Liczba zamówień</dt>
+        <dd class="col-sm-10">@orderCount</dd>
+
+        <dt class="col-sm-2">Średnia cena</dt>
+        <dd class="col-sm-10">@(averagePrice.HasValue ? averagePrice.Value.ToString("0.00") : "brak zamówień")</dd>
     </dl>
 </div>
 

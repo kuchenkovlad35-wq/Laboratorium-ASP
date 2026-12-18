@@ -64,6 +64,20 @@ namespace BookStore.Web.Areas.Gravity.Controllers
                 return NotFound();
             }
 
+            var orderStats = await _context.OrderLines
+                .AsNoTracking()
+                .Where(ol => ol.BookId == id)
+                .GroupBy(ol => ol.BookId)
+                .Select(g => new
+                {
+                    Count = g.Count(),
+                    AveragePrice = g.Average(ol => ol.Price)
+                })
+                .FirstOrDefaultAsync();
+
+            ViewBag.OrderCount = orderStats?.Count ?? 0;
+            ViewBag.AveragePrice = orderStats?.AveragePrice;
+
             return View(book);
         }
 
