@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using BookStore.Web.Gravity.Data;
 using BookStore.Web.Gravity.Models;
+using BookStore.Web.Services;
 
 namespace BookStore.Web.Areas.Gravity.Controllers
 {
@@ -21,9 +22,24 @@ namespace BookStore.Web.Areas.Gravity.Controllers
         }
 
         // GET: Authors
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int page = 1, string? search = null)
         {
-            return View(await _context.Authors.ToListAsync());
+            const int pageSize = 20;
+            IQueryable<Author> q = _context.Authors.AsNoTracking();
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                var pattern = $"%{search.Trim()}%";
+                q = q.Where(a => a.AuthorName != null && EF.Functions.Like(a.AuthorName, pattern));
+            }
+            var total = await q.CountAsync();
+            page = Math.Clamp(page, 1, Math.Max(1, (int)Math.Ceiling(total / (double)pageSize)));
+            var items = await q
+                .OrderBy(a => a.AuthorName).ThenBy(a => a.AuthorId)
+                .Skip((page - 1) * pageSize).Take(pageSize)
+                .Select(a => new AuthorListItem(a.AuthorId, a.AuthorName, a.Books.Count))
+                .ToListAsync();
+            ViewBag.Search = search;
+            return View(new PagedResult<AuthorListItem>(items, page, pageSize, total));
         }
 
         // GET: Authors/Details/5

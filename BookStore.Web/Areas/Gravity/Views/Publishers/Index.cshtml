@@ -1,25 +1,45 @@
-@model IEnumerable<BookStore.Web.Gravity.Models.Publisher>
+@model PagedResult<PublisherListItem>
 
 @{
     ViewData["Title"] = "Wydawcy";
+    string? search = ViewBag.Search;
 }
 
 <h1>Wydawcy</h1>
 
-<p>
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
     <a asp-action="Create" class="btn btn-primary">Dodaj wydawcę</a>
-</p>
+
+    <form method="get" asp-action="Index" class="d-flex gap-2">
+        <input type="text"
+               name="search"
+               value="@search"
+               class="form-control"
+               placeholder="Szukaj wydawcy..." />
+        <button type="submit" class="btn btn-outline-primary">Szukaj</button>
+        @if (!string.IsNullOrWhiteSpace(search))
+        {
+            <a asp-action="Index" class="btn btn-outline-secondary">Wyczyść</a>
+        }
+    </form>
+</div>
+
+<p class="text-muted">Znaleziono wydawców: @Model.TotalCount</p>
+
 <table class="table table-striped">
     <thead>
         <tr>
             <th>Nazwa wydawcy</th>
+            <th class="text-end">Liczba książek</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
+@foreach (var item in Model.Items)
+{
         <tr>
             <td>@item.PublisherName</td>
+            <td class="text-end">@item.BookCount</td>
             <td class="text-nowrap">
                 <a asp-action="Edit" asp-route-id="@item.PublisherId">Edytuj</a> |
                 <a asp-action="Details" asp-route-id="@item.PublisherId">Szczegóły</a> |
@@ -29,3 +49,5 @@
 }
     </tbody>
 </table>
+
+<partial name="_Pager" model="(Model.Page, Model.TotalPages, search)" />
