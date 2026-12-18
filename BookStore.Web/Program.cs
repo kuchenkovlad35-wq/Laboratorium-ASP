@@ -21,6 +21,7 @@ builder.Services.AddDbContext<GravityContext>(o =>
         o.UseLazyLoadingProxies();
 });
 builder.Services.AddScoped<IBookService, BookService>(); // jedna instancja na żądanie
+builder.Services.AddScoped<PublisherReportRepository>();
 
 var app = builder.Build();
 

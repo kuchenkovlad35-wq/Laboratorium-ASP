@@ -1,0 +1,95 @@
+@model IReadOnlyList<PublisherStats>
+@{
+    ViewData["Title"] = "Raport wydawców (ADO.NET)";
+    string? search = ViewBag.Search;
+    int top = ViewBag.Top ?? 20;
+}
+
+<h1 class="mb-3">Raport wydawców (ADO.NET)</h1>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="text"
+               name="search"
+               value="@search"
+               class="form-control"
+               placeholder="Szukaj wydawcy (np. harpercollins)..." />
+    </div>
+    <div class="col-md-2">
+        <input type="number"
+               name="top"
+               value="@top"
+               min="1"
+               max="500"
+               class="form-control"
+               placeholder="Limit" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtruj</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Wyczyść</a>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Brak wydawców spełniających kryteria wyszukiwania.</div>
+}
+else
+{
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Wydawca</th>
+                <th class="text-end">Liczba książek</th>
+                <th class="text-center">Pierwszy rok</th>
+                <th class="text-center">Ostatni rok</th>
+                <th class="text-end">Średnia stron</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Id</td>
+                    <td>@p.Name</td>
+                    <td class="text-end">@p.BookCount</td>
+                    <td class="text-center">@(p.FirstYear ?? "-")</td>
+                    <td class="text-center">@(p.LastYear ?? "-")</td>
+                    <td class="text-end">@p.AvgPages.ToString("F1")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="card mt-4">
+    <div class="card-header">
+        <strong>Scalanie zdublowanych wydawnictw (transakcja ADO.NET)</strong>
+    </div>
+    <div class="card-body">
+        <p class="text-muted small mb-3">
+            Przenosi wszystkie książki wydawcy źródłowego (<code>fromId</code>) do docelowego (<code>toId</code>) i usuwa wydawcę źródłowego w jednej transakcji SQL.
+        </p>
+        <form asp-action="Merge" method="post" class="row g-2 align-items-end">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="search" value="@search" />
+            <input type="hidden" name="top" value="@top" />
+            <div class="col-md-3">
+                <label for="fromId" class="form-label">ID wydawcy źródłowego (do usunięcia)</label>
+                <input id="fromId" name="fromId" type="number" min="1" required class="form-control" placeholder="np. 885" />
+            </div>
+            <div class="col-md-3">
+                <label for="toId" class="form-label">ID wydawcy docelowego</label>
+                <input id="toId" name="toId" type="number" min="1" required class="form-control" placeholder="np. 884" />
+            </div>
+            <div class="col-auto">
+                <button type="submit"
+                        class="btn btn-warning"
+                        onclick="return confirm('Czy na pewno scalić wybranego wydawcę? Operacja jest nieodwracalna.');">
+                    Scal wydawców
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
