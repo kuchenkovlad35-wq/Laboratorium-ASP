@@ -10,6 +10,7 @@ using BookStore.Web.Gravity.Models;
 
 namespace BookStore.Web.Areas.Gravity.Controllers
 {
+    [Area("Gravity")]
     public class BooksController : Controller
     {
         private readonly GravityContext _context;

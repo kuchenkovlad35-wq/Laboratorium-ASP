@@ -135,6 +135,14 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xQdWJsaXNoZXJzXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/kuche/RiderProjects/Laboratorium-ASP/BookStore.Web/Areas/Gravity/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xfVmlld0ltcG9ydHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kuche/RiderProjects/Laboratorium-ASP/BookStore.Web/Areas/Gravity/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xfVmlld1N0YXJ0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/kuche/RiderProjects/Laboratorium-ASP/BookStore.Web/Views/BookControllerNonValuable/DetailsNonValuable.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va0NvbnRyb2xsZXJOb25WYWx1YWJsZVxEZXRhaWxzTm9uVmFsdWFibGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
