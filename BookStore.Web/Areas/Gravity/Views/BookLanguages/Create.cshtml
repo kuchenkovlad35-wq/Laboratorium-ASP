@@ -1,36 +1,33 @@
 @model BookStore.Web.Gravity.Models.BookLanguage
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Dodaj język";
 }
 
-<h1>Create</h1>
+<h1>Dodaj język</h1>
 
-<h4>BookLanguage</h4>
+<h4>Język</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="LanguageCode" class="control-label"></label>
+            <div class="form-group mb-2">
+                <label asp-for="LanguageCode" class="control-label">Kod języka</label>
                 <input asp-for="LanguageCode" class="form-control" />
                 <span asp-validation-for="LanguageCode" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="LanguageName" class="control-label"></label>
+            <div class="form-group mb-3">
+                <label asp-for="LanguageName" class="control-label">Nazwa języka</label>
                 <input asp-for="LanguageName" class="form-control" />
                 <span asp-validation-for="LanguageName" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <input type="submit" value="Dodaj" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>
             </div>
         </form>
     </div>
-</div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
 </div>
 
 @section Scripts {

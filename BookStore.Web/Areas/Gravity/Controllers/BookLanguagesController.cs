@@ -55,7 +55,7 @@ namespace BookStore.Web.Areas.Gravity.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("LanguageId,LanguageCode,LanguageName")] BookLanguage bookLanguage)
+        public async Task<IActionResult> Create([Bind("LanguageCode,LanguageName")] BookLanguage bookLanguage)
         {
             if (ModelState.IsValid)
             {

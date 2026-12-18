@@ -55,7 +55,7 @@ namespace BookStore.Web.Areas.Gravity.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("PublisherId,PublisherName")] Publisher publisher)
+        public async Task<IActionResult> Create([Bind("PublisherName")] Publisher publisher)
         {
             if (ModelState.IsValid)
             {

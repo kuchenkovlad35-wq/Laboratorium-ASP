@@ -1,32 +1,29 @@
 @model BookStore.Web.Gravity.Models.Author
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Edytuj autora";
 }
 
-<h1>Edit</h1>
+<h1>Edytuj autora</h1>
 
-<h4>Author</h4>
+<h4>Autor</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="AuthorId" />
-            <div class="form-group">
-                <label asp-for="AuthorName" class="control-label"></label>
+            <div class="form-group mb-3">
+                <label asp-for="AuthorName" class="control-label">Imię i nazwisko</label>
                 <input asp-for="AuthorName" class="form-control" />
                 <span asp-validation-for="AuthorName" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
+                <input type="submit" value="Zapisz" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>
             </div>
         </form>
     </div>
-</div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
 </div>
 
 @section Scripts {

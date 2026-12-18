@@ -1,33 +1,29 @@
 @model IEnumerable<BookStore.Web.Gravity.Models.Author>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Autorzy";
 }
 
-<h1>Index</h1>
+<h1>Autorzy</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create" class="btn btn-primary">Dodaj autora</a>
 </p>
-<table class="table">
+<table class="table table-striped">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.AuthorName)
-            </th>
+            <th>Imię i nazwisko</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
 @foreach (var item in Model) {
         <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.AuthorName)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.AuthorId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.AuthorId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.AuthorId">Delete</a>
+            <td>@item.AuthorName</td>
+            <td class="text-nowrap">
+                <a asp-action="Edit" asp-route-id="@item.AuthorId">Edytuj</a> |
+                <a asp-action="Details" asp-route-id="@item.AuthorId">Szczegóły</a> |
+                <a asp-action="Delete" asp-route-id="@item.AuthorId">Usuń</a>
             </td>
         </tr>
 }

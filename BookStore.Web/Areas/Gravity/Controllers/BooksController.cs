@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using BookStore.Web.Gravity.Data;
 using BookStore.Web.Gravity.Models;
+using BookStore.Web.Services;
 
 namespace BookStore.Web.Areas.Gravity.Controllers
 {
@@ -21,10 +22,26 @@ namespace BookStore.Web.Areas.Gravity.Controllers
         }
 
         // GET: Books
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int page = 1, string? search = null)
         {
-            var gravityContext = _context.Books.Include(b => b.Language).Include(b => b.Publisher);
-            return View(await gravityContext.ToListAsync());
+            const int pageSize = 20;
+            IQueryable<Book> q = _context.Books.AsNoTracking();
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                var pattern = $"%{search.Trim()}%";
+                // LIKE w SQLite nie rozróżnia wielkości liter (Contains = instr() rozróżnia); N:M w Where = EXISTS
+                q = q.Where(b => EF.Functions.Like(b.Title!, pattern) ||
+                                 b.Authors.Any(a => EF.Functions.Like(a.AuthorName!, pattern)));
+            }
+            var total = await q.CountAsync();
+            page = Math.Clamp(page, 1, Math.Max(1, (int)Math.Ceiling(total / (double)pageSize)));
+            var items = await q.Include(b => b.Language).Include(b => b.Publisher).Include(b => b.Authors)
+                .OrderBy(b => b.Title).ThenBy(b => b.BookId)
+                .Skip((page - 1) * pageSize).Take(pageSize)
+                .AsSplitQuery()
+                .ToListAsync();
+            ViewBag.Search = search;
+            return View(new PagedResult<Book>(items, page, pageSize, total));
         }
 
         // GET: Books/Details/5
@@ -50,8 +67,7 @@ namespace BookStore.Web.Areas.Gravity.Controllers
         // GET: Books/Create
         public IActionResult Create()
         {
-            ViewData["LanguageId"] = new SelectList(_context.BookLanguages, "LanguageId", "LanguageId");
-            ViewData["PublisherId"] = new SelectList(_context.Publishers, "PublisherId", "PublisherId");
+            PopulateSelectLists();
             return View();
         }
 
@@ -60,7 +76,7 @@ namespace BookStore.Web.Areas.Gravity.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("BookId,Title,Isbn13,LanguageId,NumPages,PublicationDate,PublisherId")] Book book)
+        public async Task<IActionResult> Create([Bind("Title,Isbn13,LanguageId,NumPages,PublicationDate,PublisherId")] Book book)
         {
             if (ModelState.IsValid)
             {
@@ -68,8 +84,7 @@ namespace BookStore.Web.Areas.Gravity.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["LanguageId"] = new SelectList(_context.BookLanguages, "LanguageId", "LanguageId", book.LanguageId);
-            ViewData["PublisherId"] = new SelectList(_context.Publishers, "PublisherId", "PublisherId", book.PublisherId);
+            PopulateSelectLists(book.LanguageId, book.PublisherId);
             return View(book);
         }
 
@@ -86,8 +101,7 @@ namespace BookStore.Web.Areas.Gravity.Controllers
             {
                 return NotFound();
             }
-            ViewData["LanguageId"] = new SelectList(_context.BookLanguages, "LanguageId", "LanguageId", book.LanguageId);
-            ViewData["PublisherId"] = new SelectList(_context.Publishers, "PublisherId", "PublisherId", book.PublisherId);
+            PopulateSelectLists(book.LanguageId, book.PublisherId);
             return View(book);
         }
 
@@ -123,8 +137,7 @@ namespace BookStore.Web.Areas.Gravity.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["LanguageId"] = new SelectList(_context.BookLanguages, "LanguageId", "LanguageId", book.LanguageId);
-            ViewData["PublisherId"] = new SelectList(_context.Publishers, "PublisherId", "PublisherId", book.PublisherId);
+            PopulateSelectLists(book.LanguageId, book.PublisherId);
             return View(book);
         }
 
@@ -161,6 +174,16 @@ namespace BookStore.Web.Areas.Gravity.Controllers
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        private void PopulateSelectLists(int? languageId = null, int? publisherId = null)
+        {
+            ViewData["LanguageId"] = new SelectList(
+                _context.BookLanguages.AsNoTracking().OrderBy(l => l.LanguageName),
+                "LanguageId", "LanguageName", languageId);
+            ViewData["PublisherId"] = new SelectList(
+                _context.Publishers.AsNoTracking().OrderBy(p => p.PublisherName),
+                "PublisherId", "PublisherName", publisherId);
         }
 
         private bool BookExists(int id)
